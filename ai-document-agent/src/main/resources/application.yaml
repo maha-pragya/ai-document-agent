@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-document-agent
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/docagent
+    username: postgres
+    password: password
+
+  ai:
+    # Local embeddings via Ollama (free, 768-dim)
+    ollama:
+      base-url: http://localhost:11434
+      embedding:
+        options:
+          model: nomic-embed-text
+
+    # Fast LLM inference via Groq (OpenAI-compatible endpoint)
+    openai:
+      base-url: https://api.groq.com/openai
+      api-key: ${GROQ_API_KEY}
+      chat:
+        options:
+          model: llama-3.3-70b-versatile
+          temperature: 0.2
+
+    # Vector store backed by PostgreSQL + pgvector
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 768
+        initialize-schema: true
+
+    # Connect to mcp-tools-server over SSE
+    mcp:
+      client:
+        type: SYNC
+        sse:
+          connections:
+            tools-server:
+              url: http://localhost:8081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
