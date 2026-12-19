@@ -11,6 +11,9 @@ spring:
     password: password
 
   ai:
+    model:
+      embedding: ollama
+      chat: openai
     # Local embeddings via Ollama (free, 768-dim)
     ollama:
       base-url: http://localhost:11434
@@ -20,12 +23,13 @@ spring:
 
     # Fast LLM inference via Groq (OpenAI-compatible endpoint)
     openai:
-      base-url: https://api.groq.com/openai
+      base-url: https://api.groq.com/openai/v1
       api-key: ${GROQ_API_KEY}
       chat:
         options:
-          model: llama-3.3-70b-versatile
+          model: openai/gpt-oss-120b
           temperature: 0.2
+        replay-reasoning-content: false
 
     # Vector store backed by PostgreSQL + pgvector
     vectorstore:
